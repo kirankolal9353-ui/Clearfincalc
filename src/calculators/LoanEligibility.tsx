@@ -20,7 +20,7 @@ export default function LoanEligibility() {
   }, [income, existingEmi, rate, tenure, foir]);
 
   const handleShare = () => {
-    const text = `ClearFinCalc Loan Eligibility:\nMonthly Income: ₹${income.toLocaleString('en-IN')}\nEligible Loan Amount: ₹${eligibility.eligibleAmount.toLocaleString('en-IN')}\nMax EMI: ₹${eligibility.maxAffordableEMI.toLocaleString('en-IN')}\nCheck yours at ClearFinCalc!`;
+    const text = `ClearFinCalc Loan Eligibility:\nMonthly Take-Home Income: ₹${income.toLocaleString('en-IN')}\nEligible Loan Amount: ₹${eligibility.eligibleAmount.toLocaleString('en-IN')}\nMax EMI: ₹${eligibility.maxAffordableEMI.toLocaleString('en-IN')}\nCheck yours at ClearFinCalc!`;
     navigator.clipboard.writeText(text);
     setShared(true);
     setTimeout(() => setShared(false), 2000);
@@ -32,7 +32,7 @@ export default function LoanEligibility() {
       filename: 'loan-eligibility-report.pdf',
       summary: { label: 'Maximum Eligible Loan Amount', value: `₹${eligibility.eligibleAmount.toLocaleString('en-IN')}` },
       inputs: [
-        { label: 'Gross Monthly Income', value: `₹${income.toLocaleString('en-IN')}` },
+        { label: 'Monthly Take-Home Income', value: `₹${income.toLocaleString('en-IN')}` },
         { label: 'Existing Monthly EMI/Obligations', value: `₹${existingEmi.toLocaleString('en-IN')}` },
         { label: 'Interest Rate', value: `${rate}%` },
         { label: 'Tenure', value: `${tenure} Years` },
@@ -75,17 +75,18 @@ export default function LoanEligibility() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Side: Inputs */}
         <div className="lg:col-span-6 space-y-6">
-          {/* Gross Monthly Income */}
+          {/* Monthly Take-Home Income */}
           <div className="space-y-2">
             <div className="flex justify-between items-center">
               <label htmlFor="loan-eligibility-income" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <IndianRupee className="w-4 h-4 text-sky-500" aria-hidden="true" />
-                Gross Monthly Income
+                Monthly Take-Home Income
               </label>
               <div className="relative">
                 <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">₹</span>
                 <NumberInput 
                   id="loan-eligibility-income"
+                  aria-describedby="loan-eligibility-income-help"
                   type="number"
                   value={income}
                   onChange={(e) => setIncome(Number(e.target.value))}
@@ -101,13 +102,17 @@ export default function LoanEligibility() {
               step="5000"
               value={income}
               onChange={(e) => setIncome(Number(e.target.value))}
-              aria-label="Gross Monthly Income slider"
+              aria-label="Monthly Take-Home Income slider"
+              aria-describedby="loan-eligibility-income-help"
               className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-500 focus:outline-none"
             />
             <div className="flex justify-between text-[10px] text-slate-400 font-bold">
               <span>₹10,000</span>
               <span>₹10 Lakhs</span>
             </div>
+            <p id="loan-eligibility-income-help" className="text-xs text-slate-600 dark:text-slate-400">
+              Enter income after tax and payroll deductions. Enter existing EMIs separately.
+            </p>
           </div>
 
           {/* Existing Monthly EMIs */}
@@ -182,8 +187,8 @@ export default function LoanEligibility() {
           <div className="space-y-2 pt-2">
             <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
               <span className="flex items-center gap-1">
-                FOIR Limit (Interest Ratio)
-                <span className="cursor-help" title="Fixed Obligation to Income Ratio determines the percent of income banks assume you can pay for EMI.">
+                FOIR Limit
+                <span className="cursor-help" title="Fixed Obligation to Income Ratio. This estimate uses the selected share of take-home income for all EMIs combined.">
                   <Info className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                 </span>
               </span>
@@ -246,6 +251,17 @@ export default function LoanEligibility() {
           </div>
         </div>
       </div>
+      <section aria-labelledby="loan-eligibility-example" className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-800/30 dark:text-slate-300">
+        <h3 id="loan-eligibility-example" className="font-bold text-slate-900 dark:text-white">
+          How much loan can I get with a ₹50,000 take-home salary?
+        </h3>
+        <p className="mt-2">
+          With ₹5,000 in existing monthly EMIs and an assumed 50% repayment limit, the estimated maximum new EMI is <strong>₹20,000 per month</strong> (₹50,000 × 50% − ₹5,000).
+        </p>
+        <p className="mt-2">
+          At 9.5% annual interest over 20 years, that EMI supports an estimated loan of <strong>₹21,45,621</strong>. The estimated amount changes with your interest rate and tenure. Your lender determines the final offer.
+        </p>
+      </section>
     </div>
   );
 }
