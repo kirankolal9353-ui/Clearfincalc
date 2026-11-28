@@ -442,11 +442,10 @@ Loan Eligibility is the underwriting framework used by banks and financial insti
 The core of eligibility underwriting is evaluating **repayment capacity**. Lenders look at stable monthly income, outstanding debts, credit score history, and age to estimate the maximum monthly repayment liability the applicant can support without falling into financial distress.
 
 ### What this Calculator Does
-The ClearFinCalc Loan Eligibility Calculator is a financial underwriting simulator. When you input your monthly net income, existing EMIs, interest rate, and tenure, it calculates:
-1. **Max Affordable EMI**: The maximum monthly debt repayment the applicant can take on under standard banking rules.
-2. **Eligible Loan Amount**: The maximum principal loan amount the lender will issue.
-3. **Monthly Income Left**: The estimated cash surplus remaining to cover household needs after servicing all old and new debts.
-4. **FOIR (Fixed Obligation to Income Ratio)**: The percentage of income allocated to fixed debt commitments, illustrating the risk level.
+The ClearFinCalc Loan Eligibility Calculator estimates borrowing capacity from your monthly take-home income, existing EMIs, interest rate, tenure, and selected repayment limit.
+1. **Max Affordable EMI**: The estimated room for a new monthly payment after subtracting existing EMIs from the selected share of take-home income.
+2. **Eligible Loan Amount**: The estimated principal supported by that new EMI at the entered interest rate and tenure.
+3. **FOIR (Fixed Obligation to Income Ratio)**: The share of take-home income assumed available for all monthly debt payments.
 
 ### Real-Life Use Cases and Application
 - **Home Loan Pre-checks**: Assessing what price range of properties you should look at before applying for loans.
@@ -458,14 +457,14 @@ The ClearFinCalc Loan Eligibility Calculator is a financial underwriting simulat
 Do not borrow to your absolute limit. While banks might approve a loan that consumes 50% of your net income (FOIR), this leaves you extremely vulnerable to income shocks, medical emergencies, or interest rate increases. Aim to keep your total debt obligations (including the new loan) below 35-40% of your monthly take-home income for long-term safety.`,
     howItWorks: `### Detailed Parameter Settings
 Configure the following inputs to check your borrowing eligibility:
-1. **Monthly Net Income**: Your stable take-home salary or net profit after taxes and deductions.
+1. **Monthly Take-Home Income**: Your stable take-home salary or net profit after taxes and deductions.
 2. **Existing EMIs**: The sum of all your current monthly debt servicing obligations (such as car loans, personal loans, or credit card minimums).
 3. **Interest Rate (Annual)**: The annual rate expected for the new loan. Lower rates increase your eligibility.
 4. **Loan Tenure (Years)**: The duration of the loan. A longer tenure increases the eligible loan amount, but increases the interest burden.
-5. **FOIR Limit (%)**: The Fixed Obligation to Income Ratio limit. Typically, banks cap this at 50% for middle-income applicants, but it can rise to 60% for high-income earners.
+5. **FOIR Limit (%)**: The assumed share of take-home income available for existing and new EMIs combined. The calculator defaults to 50%. Lender criteria can vary.
 
 ### Step-by-Step Navigation
-- Step 1: Input your net monthly take-home salary in the **Monthly Income** field.
+- Step 1: Enter your income after tax and payroll deductions in the **Monthly Take-Home Income** field.
 - Step 2: Set your **Existing EMIs** using the slider or input field.
 - Step 3: Enter the expected annual interest rate and the tenure.
 - Step 4: The calculator will display the maximum EMI and the eligible principal amount.`,
@@ -484,10 +483,10 @@ Lenders determine eligibility using two key mathematical steps:
    
 This formula represents the inverse of the standard EMI equation. Lower interest rates ($R$) and longer tenures ($N$) increase $P_{elig}$ for any given $E_{max}$.`,
     example: `### Worked Example: Home Loan Eligibility
-Let's check the eligibility of an applicant earning a net salary of **₹150,000 per month**. They have an existing car loan EMI of **₹15,000**, and want to apply for a Home Loan at **8.5% interest** for a tenure of **20 years (240 months)**. The bank enforces a standard **50% FOIR limit**.
+Let's estimate the loan amount for an applicant with **₹1,50,000 in monthly take-home income** and an existing car loan EMI of **₹15,000**. This example assumes **8.5% annual interest**, a tenure of **20 years (240 months)**, and a **50% FOIR limit**.
 
 #### Input Parameters:
-- Income = ₹150,000
+- Monthly Take-Home Income = ₹1,50,000
 - Existing EMIs ($E_{exist}$) = ₹15,000
 - Annual Rate = 8.5%
 - Monthly Rate ($R$) = $8.5 / 12 / 100 = 0.0070833$
@@ -497,21 +496,18 @@ Let's check the eligibility of an applicant earning a net salary of **₹150,000
 #### Step 1: Calculate Max Permissible EMI ($E_{max}$)
 $$E_{max} = \\left( 150,000 \\times 0.50 \\right) - 15,000$$
 $$E_{max} = 75,000 - 15,000 = ₹60,000$$
-The applicant can afford a maximum EMI of ₹60,000 for the new loan.
+The estimated maximum new EMI is ₹60,000 per month.
 
 #### Step 2: Calculate $(1 + R)^N$
-$$(1 + 0.0070833)^{240} = (1.0070833)^{240} \\approx 5.4371$$
+$$(1 + 0.085 / 12)^{240} \\approx 5.4412$$
 
 #### Step 3: Apply the Eligibility Formula
-$$P_{elig} = 60,000 \\times \\frac{5.4371 - 1}{0.0070833 \\times 5.4371}$$
-$$P_{elig} = 60,000 \\times \\frac{4.4371}{0.038512}$$
-$$P_{elig} = 60,000 \\times 115.213 \\approx ₹6,912,800$$
-The applicant is eligible for a maximum loan amount of **₹69.12 Lakhs**. If they have no existing EMIs, their eligibility would rise to ₹86.41 Lakhs.`,
+$$P_{elig} = 60,000 \\times \\frac{(1 + 0.085 / 12)^{240} - 1}{(0.085 / 12) \\times (1 + 0.085 / 12)^{240}} \\approx ₹69,13,850$$
+With the same assumptions and zero existing EMIs, the estimated loan amount rises to **₹86,42,313**.`,
     benefits: [
       'Allows pre-qualification before contacting banks, protecting your credit score from excessive hard inquiries.',
       'Helps evaluate the impact of existing debt on your borrowing capacity.',
       'Shows how adding a co-applicant or opting for a longer tenure affects your eligible loan amount.',
-      'Illustrates the risk cushion by showing the cash left over after debt obligations.',
       'Saves time by aligning your property search with realistic credit limits.'
     ],
     limitations: [
